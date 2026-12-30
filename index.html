@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lê Đức Nghĩa - Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background: linear-gradient(-45deg, #090d16, #13274f, #1b4965, #0f172a);
+      background-size: 400% 400%;
+      animation: gradientBG 12s ease infinite;
+      color: #e2e8f0;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    header {
+      background: rgba(15, 23, 42, 0.4);
+      backdrop-filter: blur(10px);
+      padding: 60px 20px 50px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    header h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 42px;
+      font-weight: 900;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #f472b6, #38bdf8);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shineText 4s linear infinite;
+      text-transform: uppercase;
+    }
+    @keyframes shineText {
+      to { background-position: 200% center; }
+    }
+    header p {
+      font-size: 16px;
+      letter-spacing: 3px;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+    nav {
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      padding: 16px 10px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+    }
+    nav a {
+      color: #f8fafc;
+      text-decoration: none;
+      margin: 0 14px;
+      font-weight: 600;
+      font-size: 15px;
+      position: relative;
+      padding: 6px 0;
+      transition: color 0.3s ease;
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 50%;
+      background: linear-gradient(90deg, #38bdf8, #f472b6);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+    nav a:hover { color: #38bdf8; }
+    nav a:hover::after { width: 100%; }
+    .container {
+      width: 90%;
+      max-width: 1050px;
+      margin: 40px auto;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 35px;
+      margin-bottom: 35px;
+      border-radius: 24px;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+      animation: fadeInUp 0.8s ease forwards;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      box-shadow: 0 15px 45px rgba(56, 189, 248, 0.15);
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+    h2 {
+      font-family: 'Montserrat', sans-serif;
+      color: #ffffff;
+      margin-bottom: 25px;
+      border-left: 5px solid #38bdf8;
+      padding-left: 15px;
+      font-size: 24px;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 10px rgba(56, 189, 248, 0.3);
+    }
+    .profile { text-align: center; }
+    .avatar-wrapper {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+    .avatar {
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #38bdf8;
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.6);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .avatar:hover {
+      transform: scale(1.06) rotate(2deg);
+      box-shadow: 0 0 35px rgba(244, 114, 182, 0.8);
+      border-color: #f472b6;
+    }
+    .profile h2 {
+      border: none;
+      padding: 0;
+      font-size: 28px;
+      margin-bottom: 15px;
+      background: linear-gradient(90deg, #ffffff, #7dd3fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .profile p {
+      max-width: 720px;
+      margin: 0 auto 12px;
+      font-size: 16px;
+      color: #cbd5e1;
+    }
+    .hobbies {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .hobby {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 30px 20px;
+      text-align: center;
+      border-radius: 18px;
+      transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .hobby:hover {
+      transform: translateY(-10px);
+      background: rgba(56, 189, 248, 0.12);
+      border-color: #38bdf8;
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+    }
+    .icon {
+      font-size: 46px;
+      margin-bottom: 15px;
+      display: inline-block;
+      transition: transform 0.3s ease;
+    }
+    .hobby:hover .icon { transform: scale(1.2) rotate(8deg); }
+    .hobby h3 {
+      color: #38bdf8;
+      margin-bottom: 12px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .hobby p {
+      font-size: 14.5px;
+      color: #cbd5e1;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .gallery img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      height: auto;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.4s ease;
+      cursor: pointer;
+    }
+    .gallery img:hover {
+      transform: scale(1.05);
+      border-color: #38bdf8;
+      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.4);
+    }
+    .highlight-box { text-align: center; }
+    .highlight-box p { color: #cbd5e1; }
+    .highlight-box img {
+      display: block;
+      width: 100%;
+      max-width: 750px;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      margin: 22px auto 0;
+      border-radius: 16px;
+      background: #0f172a;
+      border: 2px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .highlight-box img:hover {
+      transform: scale(1.02);
+      border-color: #38bdf8;
+      box-shadow: 0 14px 36px rgba(56, 189, 248, 0.35);
+    }
+    .contact-box { text-align: center; }
+    .contact-box p {
+      margin-bottom: 24px;
+      color: #cbd5e1;
+    }
+    .contact-btn {
+      display: inline-block;
+      background: linear-gradient(45deg, #1877f2, #38bdf8, #818cf8);
+      color: white;
+      text-decoration: none;
+      padding: 15px 38px;
+      border-radius: 50px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      box-shadow: 0 8px 25px rgba(56, 189, 248, 0.4);
+      transition: all 0.3s ease;
+    }
+    .contact-btn:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 12px 30px rgba(56, 189, 248, 0.7);
+    }
+    footer {
+      background: rgba(9, 13, 22, 0.85);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      color: #94a3b8;
+      text-align: center;
+      padding: 30px 20px;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 13, 22, 0.92);
+      backdrop-filter: blur(8px);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.active {
+      display: flex;
+    }
+    .lightbox img {
+      max-width: 92%;
+      max-height: 88vh;
+      border-radius: 16px;
+      border: 2px solid #38bdf8;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+    }
+    @media (max-width: 768px) {
+      header h1 { font-size: 28px; }
+      nav { padding: 12px 5px; }
+      nav a { display: inline-block; margin: 4px 6px; font-size: 13px; }
+      .container { width: 94%; }
+      .card { padding: 25px 18px; }
+      .hobbies { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: 1fr; }
+      .avatar { width: 155px; height: 155px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>LÊ ĐỨC NGHĨA</h1>
+    <p>TRANG WEB GIỚI THIỆU BẢN THÂN</p>
+  </header>
+
+  <nav>
+    <a href="#about">Giới thiệu</a>
+    <a href="#hobby">Sở thích</a>
+    <a href="#gallery">Hình ảnh</a>
+    <a href="#highlight">Highlight</a>
+    <a href="#contact">Liên hệ</a>
+  </nav>
+
+  <div class="container">
+    <section class="card profile" id="about">
+      <div class="avatar-wrapper">
+        <img src="avatar.jpg" alt="Ảnh đại diện Lê Đức Nghĩa" class="avatar">
+      </div>
+      <h2>Xin chào! Mình là Đức Nghĩa</h2>
+      <p>
+        Xin chào! Mình là Lê Đức Nghĩa, hiện đang là học sinh lớp 12 tại Hạ Long. Mình là một người sống kỷ luật, nhiệt huyết và luôn giữ tinh thần <strong>"Grateful for what we have"</strong> — trân trọng từng khoảnh khắc và nỗ lực hết mình trong cuộc sống cũng như học tập.
+      </p>
+      <p>
+        Đây là góc nhỏ trên mạng để mình lưu giữ hành trình trưởng thành, những sở thích cá nhân và các kỷ niệm đáng nhớ bên bạn bè, thầy cô.
+      </p>
+    </section>
+
+    <section class="card" id="hobby">
+      <h2>SỞ THÍCH CỦA TÔI</h2>
+      <div class="hobbies">
+        <div class="hobby">
+          <div class="icon">⚽</div>
+          <h3>Bóng đá</h3>
+          <p>Đam mê sân cỏ, rèn luyện thể lực và tinh thần đồng đội hết mình trong từng trận đấu.</p>
+        </div>
+        <div class="hobby">
+          <div class="icon">🍳</div>
+          <h3>Nấu ăn</h3>
+          <p>Yêu thích việc tự tay chuẩn bị các món ăn ngon mỗi ngày như một cách tự chăm sóc bản thân.</p>
+        </div>
+        <div class="hobby">
+          <div class="icon">🎮</div>
+          <h3>Chơi game</h3>
+          <p>Giải trí nhẹ nhàng, thư giãn đầu óc sau những giờ học căng thẳng trên lớp.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="gallery">
+      <h2>HÌNH ẢNH KỶ NIỆM</h2>
+      <div class="gallery">
+        <img src="bongda.jpg" alt="Ảnh đá bóng" loading="lazy" onclick="openLightbox(this.src)">
+        <img src="lop12a3.jpg" alt="Tập thể lớp 12A3" loading="lazy" onclick="openLightbox(this.src)">
+        <img src="kyniem.jpg" alt="Khoảnh khắc học tập" loading="lazy" onclick="openLightbox(this.src)">
+      </div>
+    </section>
+
+    <section class="card highlight-box" id="highlight">
+      <h2>ẢNH HIGHLIGHT CỦA TÔI</h2>
+      <p>Khoảnh khắc đáng nhớ nhất trên sân cỏ và tuổi học trò!</p>
+      <img src="highlight.jpg" alt="Ảnh highlight của Lê Đức Nghĩa" loading="lazy" onclick="openLightbox(this.src)">
+    </section>
+
+    <section class="card contact-box" id="contact"><section class="card" id="activities">
+  <style>
+    #activities { scroll-margin-top: 70px; }
+    .acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; direction: rtl; }
+    .acts figure { direction: ltr; flex: 0 1 290px; text-align: center; }
+    .acts img { width: 100%; height: 280px; object-fit: contain; cursor: zoom-in; }
+    .acts figcaption { color: #cbd5e1; font-size: 14px; }
+  </style>
+  <h2>HOẠT ĐỘNG TRƯỜNG LỚP</h2>
+  <div class="acts">
+    <figure><img src="clb1.jpg" alt="CLB Hòn Gai 360"><figcaption>CLB Hòn Gai 360</figcaption></figure>
+    <figure><img src="clb2.jpg" alt="CLB Cầu lông"><figcaption>Cầu lông: giao lưu 3/10/2026</figcaption></figure>
+    <figure><img src="clb3.jpg" alt="Giao lưu cầu lông"><figcaption>Cầu lông: kỷ niệm giao lưu</figcaption></figure>
+    <figure><img src="clb4.jpg" alt="CLB Bóng rổ"><figcaption>Bóng rổ: buổi casting</figcaption></figure>
+    <figure><img src="clb5.jpg" alt="Kỷ niệm bóng rổ"><figcaption>Bóng rổ: những kỷ niệm</figcaption></figure>
+    <figure><img src="clb6.jpg" alt="Thi bơi"><figcaption>Đại hội TDTT Quảng Ninh 2026</figcaption></figure>
+    <figure><img src="clb7.jpg" alt="Hon Gai Fish Club"><figcaption>Hon Gai Fish Club</figcaption></figure>
+  </div>
+  <script>
+    document.querySelectorAll('.acts img').forEach(i => i.onclick = () => openLightbox(i.src));
+    document.querySelector('nav a[href="#contact"]')
+      .insertAdjacentHTML('beforebegin', '<a href="#activities">Hoạt động</a>');
+  </script>
+</section>
+      <h2>KẾT NỐI VỚI TÔI</h2>
+      <p>Bạn có thể kết nối và trò chuyện với mình qua mạng xã hội nhé!</p>
+      <a href="https://www.facebook.com/share/14swzFzYrgJ/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="contact-btn">
+        🌐 KẾT NỐI FACEBOOK
+      </a>
+    </section>
+  </div>
+
+  <footer>
+    <p>© 2026 Lê Đức Nghĩa</p>
+    <p>Thank you for visiting my website!</p>
+  </footer>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Xem ảnh phóng to">
+  </div>
+
+  <script>
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.add('active');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+    }
+  </script>
+</body>
+</html>
